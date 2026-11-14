@@ -36,7 +36,7 @@
 
 CleanMacJoe helps you reclaim disk space and keep your Mac tidy. It scans for junk files, finds duplicates, locates large files, removes apps along with all their leftover data, and gives you a clear picture of your storage — all in a clean, native macOS interface.
 
-**New in 2.4:** ask your AI agent (Claude Desktop, Claude Code, Codex, OpenCode, Antigravity) to analyze and clean your Mac through CleanMacJoe — nothing is removed until you approve it in the app.
+**New in 2.5:** one-click Smart Scan on the Dashboard, a new Updates section for your third-party apps, and in-app updates for CleanMacJoe itself.
 
 ![CleanMacJoe Dashboard](screenshots/dashboard.png)
 
@@ -129,7 +129,7 @@ View and remove login items and launch agents that start automatically and slow 
 * **Full Disk Access**: Required so the app can scan caches and app leftovers. macOS will prompt you to grant this on first launch (*System Settings → Privacy & Security → Full Disk Access*).
 
 ### Installation
-1. Download `CleanMacJoe_2.4.dmg` from the [Latest Releases](https://github.com/joemockdao/CleanMacJoe/releases/latest).
+1. Download `CleanMacJoe_2.5.dmg` from the [Latest Releases](https://github.com/joemockdao/CleanMacJoe/releases/latest).
 2. Open the DMG file and drag **CleanMacJoe** into your **Applications** folder.
 3. Launch the app **from the Applications folder** and grant Full Disk Access when prompted. (AI agent setup and Open at Login need the app in Applications: opened straight from the DMG, macOS runs a temporary copy.)
 
@@ -139,6 +139,12 @@ CleanMacJoe checks for new versions at launch and in **Settings › Version**. A
 ---
 
 ## 🔄 Version History
+
+### 2.5
+* **Smart Scan** — One click on the Dashboard checks junk, large files, startup items and app updates in a single pass, with live progress and cancel.
+* **App Updates** — Finds newer versions of your third-party apps (App Store, Sparkle, Homebrew). AI agents can list them with the new `list_outdated_apps` tool.
+* **In-app updates** — CleanMacJoe installs its own updates (Sparkle). Updating to 2.5 from 2.4 is a one-time manual download.
+* **Smoother scans** — Heavy disk scans no longer freeze the interface.
 
 ### 2.4
 * **AI Agents (MCP)** — Use CleanMacJoe from Claude Desktop, Claude Code, Codex, OpenCode or Antigravity. 23 tools cover storage, junk and developer caches, stale projects, apps and leftovers, startup items, performance, hardware health and history. Agents only *propose* cleanups and uninstalls: you approve each one in the app, and it can be undone.
