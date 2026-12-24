@@ -7,7 +7,7 @@
 <h3 align="center">CleanMacJoe</h3>
 
 <p align="center">
-  <b>Free macOS disk cleaner, duplicate finder, and app uninstaller — built natively in SwiftUI.</b>
+  <b>The free Mac cleaner your AI agent can use. It proposes, you approve, and you can undo it.</b>
 </p>
 
 <p align="center">
@@ -34,11 +34,19 @@
 
 ---
 
-CleanMacJoe helps you reclaim disk space and keep your Mac tidy. It scans for junk files, finds duplicates, locates large files, removes apps along with all their leftover data, and gives you a clear picture of your storage — all in a clean, native macOS interface.
+Ask Claude, Codex or another agent to *"free up 20 GB without touching my projects"*. It scans your Mac through CleanMacJoe and proposes a cleanup; you check every item in the app, and what you approve goes to the Trash.
 
-**New in 2.5:** one-click Smart Scan on the Dashboard, a new Updates section for your third-party apps, and in-app updates for CleanMacJoe itself.
+<p align="center">
+  <img src="screenshots/agent-approval.png" alt="Approval window: Claude Code proposes a cleanup and a personal video is left unticked" width="520">
+</p>
 
-![CleanMacJoe Dashboard](screenshots/dashboard.png)
+No agent? **Smart Scan** checks junk, developer caches, large files, startup items and app updates with one button.
+
+![CleanMacJoe Dashboard with Smart Scan results](screenshots/dashboard.png)
+
+<sub>App windows shown with sample data.</sub>
+
+**Website:** [English](https://giovannitrenta.it/CleanMacJoe/?lang=en) · [Italiano](https://giovannitrenta.it/CleanMacJoe/?lang=it)
 
 > [!NOTE]
 > **Safety First:** Everything CleanMacJoe removes goes to the macOS **Trash**, never permanently deleted. You can always restore files from there if you change your mind.
@@ -50,8 +58,8 @@ CleanMacJoe helps you reclaim disk space and keep your Mac tidy. It scans for ju
 Because CleanMacJoe is a utility that performs system cleanups and requires **Full Disk Access**, security and transparency are our highest priorities:
 
 * **Signed & Notarized**: Every release is signed with a valid Apple **Developer ID** and notarized by Apple's automated notary service. This ensures the app is recognized as safe and opens without security warnings on macOS.
-* **100% Offline & Private**: CleanMacJoe runs entirely on your local machine. No file lists, user data, or personal details ever leave your Mac. Zero telemetry. Zero tracking. Zero ads. Ever.
-* **VirusTotal Verified**: Every release DMG is submitted to [VirusTotal](https://www.virustotal.com) (scanned by 70+ antivirus engines) before publishing. The scan report link is included in each [release's notes](https://github.com/joemockdao/CleanMacJoe/releases).
+* **Private by Default**: Scans and cleanups run entirely on your Mac. Usage statistics and crash reports (Google Firebase) are **off** unless you turn them on in **Settings › Privacy**, and never include file or app names. CleanMacJoe goes online only to check for updates, for itself and for your apps. If you connect an AI agent, what it reads goes to its provider. Zero ads.
+* **Verifiable Downloads**: The SHA-256 checksum of the DMG is in each [release's notes](https://github.com/joemockdao/CleanMacJoe/releases).
 * **Closed-Source Notice**: To prevent clone apps from charging users on the Mac App Store, the source code is private. However, we are fully committed to safety — you can monitor file operations in real time, and independent security audits are always welcome.
 
 ---
@@ -64,23 +72,27 @@ Because CleanMacJoe is a utility that performs system cleanups and requires **Fu
 | **Interface** | 🟢 SwiftUI Native & Modern | 🔴 Heavy, customized, non-standard UI | 🔴 Outdated, non-native layout |
 | **Leftovers Finder** | 🟢 Automatic trash monitoring | 🟢 Yes | 🔴 Manual only |
 | **RAM Reclaimer** | 🟢 Yes (with CPU monitor) | 🟢 Yes | 🔴 No |
-| **Telemetry & Ads** | 🟢 Zero trackers / Ads | 🔴 Heavy tracking and upsell ads | 🟢 None |
+| **Telemetry & Ads** | 🟢 No ads, statistics off by default | 🔴 Heavy tracking and upsell ads | 🟢 None |
 
 ---
 
 ## 🚀 Key Features
 
-### 🤖 AI Agents (MCP) — new in 2.4
+### 🤖 AI Agents (MCP)
 Let the AI agent you already use work with CleanMacJoe: ask *"Free up 20 GB without touching my projects"*, *"Why is my Mac slow today?"* or *"Which big apps haven't I opened in months?"* and the agent uses CleanMacJoe's scanners to answer.
 
 * **Off by default**: turn it on in **AI Agents** in the sidebar and follow the 3-step setup. Claude Desktop is set up with one click; for Claude Code, Codex, OpenCode and Antigravity the app gives you a ready-to-paste command.
 * **Agents propose, you decide**: agents can read scans, explain what a file is and whether it is safe to remove, and *propose* a cleanup or an uninstall. Nothing is moved to the Trash until you confirm it in CleanMacJoe (**Move to Trash**), and an approved cleanup can be undone.
+* **"Free up 20 GB" in one step**: `smart_scan` measures everything in one call and returns a plan that reaches your target using only caches, logs and build data that apps rebuild by themselves.
+* **Your files stay yours**: agents can also propose large files and extra copies of duplicates. Your own files start unticked in the approval window, and a duplicate is only offered while its original is still there and identical.
 * **Always in view**: a banner shows on every screen while an agent works, with a **Stop** button. The activity log lists which agent ran what, when and for how long.
 * **Local only**: the server listens only on this Mac (`127.0.0.1`), never on the network. Every request needs a secret token kept in your Keychain, and requests from web pages are refused.
 * **Privacy**: what the agent reads (sizes, app names, file and folder names) is sent to the agent's AI provider, as with anything you share with it. Your personal folders' contents are listed only when you ask the agent to find a file.
 
 ### 💻 Dashboard
 A live overview of your disk: total space, used space, and a storage ring that shows at a glance how full your drive is. Quick Actions let you start a clean or manage apps in one tap.
+
+* **Smart Scan**: one button checks junk, developer caches, large files, startup items and app updates, with live progress. Nothing is removed until you open a result and choose.
 
 ### 🧹 Disk Cleaner
 Scans for reclaimable junk across several categories:
@@ -99,6 +111,15 @@ Select what to remove, review the list, and clean with one click.
 ### 📦 App Uninstaller & Trash Monitor
 * **Uninstaller**: Browse all installed apps and uninstall them completely. CleanMacJoe finds and removes associated support files, preferences, and caches that a simple drag-to-Trash misses.
 * **Real-Time Trash Monitor**: Watches the Trash in the background. Dragging an app to the Trash prompts an automatic search for associated leftover folders, allowing you to clean them with one tap.
+
+### 🔄 App Updates
+Finds newer versions of your third-party apps from the App Store, their developers (Sparkle) and Homebrew.
+
+### 🛠️ Developer Cleanup
+Finds build and package caches (Xcode, npm, Gradle, CocoaPods, Homebrew and more) and the build output of projects you haven't touched in months.
+
+### 🕘 History & Sharing
+Every cleanup is logged with the space it freed. Put a session's files back from the Trash, or share a picture of your total: it never shows file or app names.
 
 ### 🔋 Mac Health & Battery Diagnostics
 Monitor your MacBook's real-time battery status, health, and system hardware:
@@ -129,7 +150,7 @@ View and remove login items and launch agents that start automatically and slow 
 * **Full Disk Access**: Required so the app can scan caches and app leftovers. macOS will prompt you to grant this on first launch (*System Settings → Privacy & Security → Full Disk Access*).
 
 ### Installation
-1. Download `CleanMacJoe_2.5.dmg` from the [Latest Releases](https://github.com/joemockdao/CleanMacJoe/releases/latest).
+1. Download the DMG from the [Latest Releases](https://github.com/joemockdao/CleanMacJoe/releases/latest).
 2. Open the DMG file and drag **CleanMacJoe** into your **Applications** folder.
 3. Launch the app **from the Applications folder** and grant Full Disk Access when prompted. (AI agent setup and Open at Login need the app in Applications: opened straight from the DMG, macOS runs a temporary copy.)
 
@@ -139,6 +160,15 @@ CleanMacJoe checks for new versions at launch and in **Settings › Version**. A
 ---
 
 ## 🔄 Version History
+
+### 2.6
+* **Smart Scan for agents** — One call measures everything and returns a cleanup plan for the space you want.
+* **Large files and duplicates** — Agents can propose them too. Your own files start unticked, and the original of a duplicate always stays.
+* **Your data, your choice** — Usage statistics and crash reports are now off unless you turn them on in Settings.
+* **Simpler sidebar** — Tools grouped by what you want to do.
+* **Share what you freed** — Export a picture of the total from History.
+* **Undo from History** — Cleanups approved for an agent can now be restored from History too, and undone cleanups no longer count as freed space.
+* **Smoother scans** — The window no longer freezes while macOS asks for permission to read a folder.
 
 ### 2.5
 * **Smart Scan** — One click on the Dashboard checks junk, large files, startup items and app updates in a single pass, with live progress and cancel.
