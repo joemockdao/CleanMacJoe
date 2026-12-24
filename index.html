@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanMacJoe for Mac</title>
+<meta name="claude:search" content="Product website of CleanMacJoe, a free Mac cleaner that AI agents can use through MCP while the user approves every removal. Visitors read how it works, see the app's windows and download it, in English or Italian. Deep indigo hero with yellow and cyan stars and real app screenshots. Also: landing page, app homepage, disk cleaner site.">
+<meta name="description" content="Free Mac cleaner your AI agent can use. It proposes, you approve, and you can undo it.">
+<meta property="og:title" content="CleanMacJoe for Mac">
+<meta property="og:description" content="Free Mac cleaner your AI agent can use. It proposes, you approve, and you can undo it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joemockdao.github.io/CleanMacJoe/">
+<meta property="og:image" content="https://joemockdao.github.io/CleanMacJoe/img/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Figtree;src:url(img/figtree.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--indigo:#2b1f86;--deep:#1c1360;--pale:#d3defa;--star:#ffeb3b;--cyan:#40e0ff;
+--bg:light-dark(#fff,#120c40);--ink:light-dark(#17104f,#f1f3ff);--soft:light-dark(#4a4580,#bfc6ee);--field:light-dark(#d3defa,#1f1668);--line:light-dark(#c3cbea,#3d3494);--link:light-dark(#2b1f86,#ffeb3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,-apple-system,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:800}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.lead{font-size:clamp(18px,1.7vw,21px);max-width:60ch}
+.hero{background:var(--indigo);color:#fff;position:relative;overflow:hidden;padding-top:20px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-bottom:clamp(32px,5vw,72px)}
+nav b{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:19px}
+nav b img{width:36px;border-radius:9px}
+nav a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline}
+.lang{display:flex;border:1px solid #6d62c9;border-radius:22px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;min-width:44px;height:42px;text-align:center;font-weight:600;font-size:15px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--indigo)}
+.lang button:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px;border-radius:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .lead{color:var(--pale);margin:22px 0 30px}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:27px;background:var(--star);color:#17104f;font-weight:800;text-decoration:none}
+.btn:hover{background:#fff}
+.fine{font-size:15px;color:var(--pale)}
+.soon{margin-top:22px;padding-top:16px;border-top:1px solid #6d62c9;max-width:44ch}
+.talk{position:relative;z-index:1}
+.ask{width:fit-content;max-width:86%;margin:0 0 -22px auto;position:relative;z-index:2;background:#fff;color:#17104f;border-radius:22px 22px 4px 22px;padding:14px 20px;font-weight:600;box-shadow:0 8px 0 #1c136055}
+.talk img{border-radius:16px;box-shadow:0 0 0 1px #6d62c9,0 24px 60px #0c0738}
+.st{position:absolute;pointer-events:none}
+.pale{background:var(--field)}
+.shot{border-radius:16px;overflow:hidden;margin-top:clamp(28px,4vw,52px);box-shadow:0 0 0 1px #0004,0 26px 60px #1c136055;background:#1e1e1e}
+.bar{display:flex;gap:8px;padding:12px 14px 0}.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+figcaption{font-size:14px;color:var(--soft);margin-top:14px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(28px,4vw,52px)}
+.steps li{border-top:4px solid var(--ink);padding-top:18px}
+.steps p,.tools dd,.say p{color:var(--soft)}
+.steps h3,.say h3{margin-bottom:6px}
+.asks{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin-top:40px}
+.asks li{background:var(--field);border-radius:20px 20px 20px 4px;padding:11px 18px;font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);margin-top:clamp(24px,3vw,40px)}
+.tools div{border-top:1px solid var(--line);padding:18px 0 22px}
+.tools dt{font-weight:800;font-size:19px}
+.say{display:grid;gap:26px}
+.night{background:var(--deep);color:#fff}.night .lead,.night p,.night li{color:var(--pale)}.night h2,.night h3{color:#fff}.night .lead{margin-top:18px}
+.cl{display:grid;gap:0;list-style:none}
+.cl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:15px 0;border-bottom:1px solid #4b40a8}
+.cl b{color:#fff}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:19px;padding:14px 0}
+details p{color:var(--soft);max-width:68ch;padding-bottom:18px}
+.end{background:var(--star);color:#17104f}
+.end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px}
+.end p{margin-top:10px;max-width:52ch}
+.end .btn{background:var(--indigo);color:#fff}.end .btn:hover{background:#17104f}
+footer{background:var(--deep);color:var(--pale);padding-block:34px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 26px}footer span{margin-right:auto}
+footer a{color:#fff;min-height:44px;display:flex;align-items:center}footer span{display:flex;align-items:center}
+@media(max-width:820px){.st{display:none}.shot>img{aspect-ratio:1/1;object-fit:cover;object-position:78% 0}.two,.steps{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.nl{display:none!important}}
+@media(max-width:520px){.tools{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="hero band">
+<svg class="st" style="right:-70px;top:60px;width:300px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffeb3b" d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z"/><path fill="#f2cf1d" d="M50 50 61 61 50 100 39 61 0 50Z"/><circle cx="50" cy="50" r="9" fill="#fffcd0"/></svg>
+<svg class="st" style="left:44%;bottom:34px;width:74px" viewBox="0 0 100 100" aria-hidden="true"><path fill="#40e0ff" d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z"/></svg>
+<div class="in" style="position:relative">
+<nav><b><img src="img/icon.png" alt="" width="36" height="36">CleanMacJoe</b>
+<a class="nl" href="#how" data-t="n1">How it works</a><a class="nl" href="#tools" data-t="n2">Tools</a><a class="nl" href="#privacy" data-t="n3">Privacy</a>
+<div class="lang" role="group" aria-label="Language"><button id="en" type="button" aria-pressed="true">EN</button><button id="it" type="button" aria-pressed="false">IT</button></div></nav>
+<div class="two">
+<div><h1 data-t="h1">Your AI finds the clutter. You decide what goes.</h1>
+<p class="lead" data-t="lead">CleanMacJoe is a free Mac cleaner that you can use yourself or through Claude, Codex and other agents. They propose a cleanup, you approve it in the app, and you can undo it.</p>
+<div class="get"><a class="btn" href="https://github.com/joemockdao/CleanMacJoe/releases/latest" data-t="dl">Download for Mac</a><span class="fine" data-t="req">Free. macOS 15 or later. Notarized by Apple.</span></div>
+<!-- Remove this line, and the 2.5 sentence in p2p, when 2.6 is released. -->
+<p class="fine soon" data-t="soon">This page shows version 2.6, coming soon. The download is version 2.5 for now.</p></div>
+<div class="talk"><p class="ask" data-t="ask">Free up 20 GB without touching my projects.</p>
+<img data-img="approval" src="img/approval-en.webp" width="1040" height="1020" alt="CleanMacJoe approval window: Claude Code proposes five items, a personal video is left unticked, with the buttons Don't allow and Move to Trash"></div>
+</div></div>
+</header>
+<main>
+<section class="band" id="how"><div class="in">
+<h2 data-t="how">From a sentence to free space</h2>
+<ol class="steps">
+<li><h3 data-t="s1">Ask</h3><p data-t="s1p">Tell your agent what you need, even with a target in GB. It scans your Mac through CleanMacJoe.</p></li>
+<li><h3 data-t="s2">Check</h3><p data-t="s2p">CleanMacJoe opens a window with every item, its size and what it is. Your own large files start unticked.</p></li>
+<li><h3 data-t="s3">Approve, or undo</h3><p data-t="s3p">What you tick goes to the Trash. Changed your mind? Ask the agent to undo it and it comes back.</p></li>
+</ol>
+<ul class="asks" aria-label="Examples"><li data-t="a1">Why is my Mac slow today?</li><li data-t="a2">Which big apps haven't I opened in months?</li><li data-t="a3">Find my duplicates and remove the extra copies.</li><li data-t="a4">Write a health report of my Mac.</li></ul>
+</div></section>
+<section class="band pale" id="tools"><div class="in">
+<h2 data-t="tl">No agent? One button checks everything.</h2>
+<p class="lead" style="margin-top:16px" data-t="tlp">Smart Scan looks at junk, developer caches, large files, startup items and app updates together, then shows where the space is.</p>
+<figure><div class="shot"><div class="bar"><i></i><i></i><i></i></div><img data-img="dashboard" src="img/dashboard-en.webp" width="1680" height="1170" alt="CleanMacJoe Dashboard with Smart Scan results: 32.7 GB can be freed" loading="lazy"></div>
+<figcaption data-t="cap">App windows shown with sample data.</figcaption></figure>
+<dl class="tools" id="list"></dl>
+</div></section>
+<section class="band night"><div class="in two">
+<div><h2 data-t="cn">Works with the agent you already have</h2>
+<p class="lead" data-t="cnp">CleanMacJoe includes a local MCP server with 26 tools. It is off until you turn it on in AI Agents, and the setup takes three steps.</p></div>
+<ul class="cl"><li><b>Claude Desktop</b><span data-t="c1">One click</span></li><li><b>Claude Code</b><span data-t="c2">Paste one command</span></li><li><b>Codex</b><span data-t="c3">Paste into its config</span></li><li><b>OpenCode</b><span data-t="c2">Paste one command</span></li><li><b>Antigravity</b><span data-t="c2">Paste one command</span></li></ul>
+</div></section>
+<section class="band" id="privacy"><div class="in two" style="align-items:start">
+<h2 data-t="pv">A cleaner sees everything. So here is what it does with it.</h2>
+<div class="say">
+<div><h3 data-t="p1">Scans stay on your Mac</h3><p data-t="p1p">CleanMacJoe goes online only to check for updates, for itself and for your apps.</p></div>
+<div><h3 data-t="p2">Statistics turn off</h3><p data-t="p2p">From version 2.6, usage statistics and crash reports are sent only if you turn them on in Settings, without file or app names. Version 2.5 still sends them to Google Firebase, including the names of apps you uninstall.</p></div>
+<div><h3 data-t="p3">Agents have limits</h3><p data-t="p3p">The server answers only on this Mac and needs a secret token. You see what agents do and can stop them. What an agent reads goes to its AI provider.</p></div>
+<div><h3 data-t="p4">Duplicates keep an original</h3><p data-t="p4p">An agent can propose an extra copy only while the original is still there and identical.</p></div>
+</div></div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<h2 style="margin-bottom:28px" data-t="fq">Questions</h2>
+<details open><summary data-t="q1">Is it really free?</summary><p data-t="q1p">Yes. There is no paid version, no subscription and no ads.</p></details>
+<details><summary data-t="q2">Why does it ask for Full Disk Access?</summary><p data-t="q2p">macOS hides many cache and app folders without it, so scans would be incomplete. You grant it in System Settings and can remove it at any time.</p></details>
+<details><summary data-t="q3">Is it open source?</summary><p data-t="q3p">No, the source code is private. Every release is signed with an Apple Developer ID and notarized by Apple.</p></details>
+<details><summary data-t="q4">Which languages does it speak?</summary><p data-t="q4p">Eleven: English, Italian, German, Spanish, French, Dutch, Czech, Hungarian, Russian, Korean and Simplified Chinese.</p></details>
+</div></section>
+<section class="band end"><div class="in"><div><h2 data-t="en">See how much space you can get back</h2><p data-t="enp">Download the DMG, drag CleanMacJoe to Applications and start a scan.</p></div><a class="btn" href="https://github.com/joemockdao/CleanMacJoe/releases/latest" data-t="dl">Download for Mac</a></div></section>
+</main>
+<footer class="band" style="padding-block:28px"><div class="in"><span>CleanMacJoe</span><a href="https://github.com/joemockdao/CleanMacJoe">GitHub</a><a href="https://github.com/joemockdao/CleanMacJoe/issues" data-t="f1">Report a problem</a><a href="https://giovannitrenta.it" data-t="f2">Developer</a></div></footer>
+<script>
+{
+const tools={en:[["Cleaner","Caches, logs, browser caches and leftovers of removed apps."],["Developer","Xcode, npm, Gradle, CocoaPods, Homebrew and forgotten projects."],["Duplicates","Files with identical content. The oldest copy is kept."],["Large Files","The biggest files in your folders, ready to review."],["Uninstaller","Removes an app together with the files it leaves behind."],["App Updates","Finds newer versions from the App Store, developers and Homebrew."],["Space","A map of what fills your home folder."],["Startup","What opens by itself when you log in."],["Mac Health","Battery, SSD, memory and temperature."]],
+it:[["Pulizia","Cache, log, cache dei browser e residui di app rimosse."],["Sviluppo","Xcode, npm, Gradle, CocoaPods, Homebrew e progetti dimenticati."],["Duplicati","File con contenuto identico. La copia più vecchia resta."],["File grandi","I file più pesanti delle tue cartelle, pronti da rivedere."],["Disinstallazione","Rimuove un'app insieme ai file che lascia in giro."],["Aggiornamenti","Trova versioni più recenti da App Store, sviluppatori e Homebrew."],["Spazio","Una mappa di ciò che riempie la cartella Inizio."],["Avvio","Cosa si apre da solo quando accedi."],["Salute Mac","Batteria, SSD, memoria e temperatura."]]};
+const it={n1:"Come funziona",n2:"Strumenti",n3:"Privacy",h1:"La tua AI trova il superfluo. Tu decidi cosa buttare.",lead:"CleanMacJoe è un'app gratuita per pulire il Mac, da usare da solo o tramite Claude, Codex e altri agenti. Loro propongono una pulizia, tu la approvi nell'app e puoi annullarla.",dl:"Scarica per Mac",soon:"Questa pagina mostra la versione 2.6, in arrivo. Per ora si scarica la 2.5.",req:"Gratis. macOS 15 o successivo. Autenticata da Apple.",ask:"Libera 20 GB senza toccare i miei progetti.",
+how:"Da una frase allo spazio libero",s1:"Chiedi",s1p:"Di' al tuo agente cosa ti serve, anche con un obiettivo in GB. Analizza il Mac tramite CleanMacJoe.",s2:"Controlla",s2p:"CleanMacJoe apre una finestra con ogni elemento, quanto pesa e cos'è. I tuoi file grandi partono senza spunta.",s3:"Approva, o annulla",s3p:"Quello che spunti va nel Cestino. Hai cambiato idea? Chiedi all'agente di annullare e torna al suo posto.",
+a1:"Perché oggi il Mac è lento?",a2:"Quali app pesanti non apro da mesi?",a3:"Trova i duplicati e rimuovi le copie in più.",a4:"Scrivi un rapporto sulla salute del Mac.",
+tl:"Niente agente? Un pulsante controlla tutto.",tlp:"La Scansione intelligente guarda insieme file inutili, cache di sviluppo, file grandi, elementi di avvio e aggiornamenti delle app, poi mostra dov'è lo spazio.",cap:"Finestre dell'app con dati di esempio.",
+cn:"Funziona con l'agente che usi già",cnp:"CleanMacJoe include un server MCP locale con 26 strumenti. È spento finché non lo attivi in Agenti AI, e la configurazione richiede tre passi.",c1:"Un clic",c2:"Incolli un comando",c3:"Incolli nella configurazione",
+pv:"Un'app di pulizia vede tutto. Ecco cosa ne fa.",p1:"Le scansioni restano sul Mac",p1p:"CleanMacJoe va in rete solo per cercare aggiornamenti, suoi e delle tue app.",p2:"Le statistiche si spengono",p2p:"Dalla versione 2.6, statistiche d'uso e segnalazioni dei crash partono solo se le attivi nelle Impostazioni, senza nomi di file o app. La 2.5 le invia ancora a Google Firebase, compresi i nomi delle app che disinstalli.",p3:"Gli agenti hanno limiti",p3p:"Il server risponde solo su questo Mac e richiede un token segreto. Vedi cosa fanno gli agenti e puoi fermarli. Quello che un agente legge arriva al suo fornitore AI.",p4:"Dei duplicati resta l'originale",p4p:"Un agente può proporre una copia in più solo finché l'originale c'è ancora ed è identico.",
+fq:"Domande",q1:"È davvero gratis?",q1p:"Sì. Non ci sono versioni a pagamento, abbonamenti o pubblicità.",q2:"Perché chiede l'Accesso completo al disco?",q2p:"Senza, macOS nasconde molte cartelle di cache e app e le scansioni sarebbero incomplete. Lo concedi in Impostazioni di Sistema e puoi toglierlo quando vuoi.",q3:"È open source?",q3p:"No, il codice sorgente è privato. Ogni versione è firmata con un Developer ID Apple e autenticata da Apple.",q4:"Quali lingue parla?",q4p:"Undici: italiano, inglese, tedesco, spagnolo, francese, olandese, ceco, ungherese, russo, coreano e cinese semplificato.",
+en:"Scopri quanto spazio puoi recuperare",enp:"Scarica il DMG, trascina CleanMacJoe in Applicazioni e avvia una scansione.",f1:"Segnala un problema",f2:"Sviluppatore"};
+const alt={it:{approval:"Finestra di approvazione di CleanMacJoe: Claude Code propone cinque elementi, un video personale è senza spunta, con i pulsanti Non consentire e Sposta nel Cestino",dashboard:"Pannello di CleanMacJoe con i risultati della Scansione intelligente: 32,7 GB liberabili"},en:{}};
+const texts=document.querySelectorAll('[data-t]'),imgs=document.querySelectorAll('[data-img]'),en={};
+for(const e of texts)en[e.dataset.t]=e.textContent;
+for(const e of imgs)alt.en[e.dataset.img]=e.alt;
+const show=l=>{
+  const t=l==='it'?it:en;document.documentElement.lang=l;
+  for(const e of texts)e.textContent=t[e.dataset.t];
+  for(const e of imgs){const s=`img/${e.dataset.img}-${l}.webp`;if(e.getAttribute('src')!==s)e.src=s;e.alt=alt[l][e.dataset.img]}
+  document.getElementById('list').innerHTML=tools[l].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  for(const b of ['en','it'])document.getElementById(b).setAttribute('aria-pressed',b===l);
+};
+let start=/^it/i.test(navigator.language)?'it':'en';
+try{start=localStorage.getItem('lang')||start}catch{}
+// Links can choose the language: ?lang=it or ?lang=en
+start=new URLSearchParams(location.search).get('lang')||start;
+show(start==='it'?'it':'en');
+for(const b of ['en','it'])document.getElementById(b).addEventListener('click',()=>{show(b);try{localStorage.setItem('lang',b)}catch{}});
+}
+</script>
+</body>
+</html>
